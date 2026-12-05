@@ -1,0 +1,51 @@
+{
+  "expo": {
+    "name": "Quoteworthy",
+    "slug": "quoteworthy",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "scheme": "quoteworthy",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": true,
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.quoteworthy.app",
+      "infoPlist": {
+        "NSMicrophoneUsageDescription": "Quoteworthy listens while you describe a job so it can build the estimate.",
+        "NSSpeechRecognitionUsageDescription": "Quoteworthy turns your spoken job description into text on this device."
+      }
+    },
+    "android": {
+      "package": "com.quoteworthy.app",
+      "adaptiveIcon": {
+        "backgroundColor": "#F7F5F0",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "permissions": ["android.permission.RECORD_AUDIO"],
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "single",
+      "favicon": "./assets/favicon.png",
+      "themeColor": "#F7F5F0",
+      "description": "Describe a job out loud and get a priced estimate you can send as a quote."
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-speech-recognition",
+        {
+          "microphonePermission": "Quoteworthy listens while you describe a job so it can build the estimate.",
+          "speechRecognitionPermission": "Quoteworthy turns your spoken job description into text on this device.",
+          "androidSpeechServicePackages": ["com.google.android.googlequicksearchbox"]
+        }
+      ],
+      ["expo-splash-screen", { "backgroundColor": "#F7F5F0", "image": "./assets/splash-icon.png", "imageWidth": 160 }]
+    ],
+    "experiments": { "typedRoutes": false }
+  }
+}

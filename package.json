@@ -1,0 +1,22 @@
+{
+  "name": "constructionpricing",
+  "private": true,
+  "workspaces": [
+    "shared",
+    "server",
+    "app"
+  ],
+  "scripts": {
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "npm test --workspaces --if-present",
+    "dev:server": "npm -w server run dev",
+    "dev:app": "npm -w app run web",
+    "e2e": "playwright test -c e2e/playwright.config.ts"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.63.0",
+    "@react-native/jest-preset": "^0.86.3",
+    "typescript": "~5.9.3",
+    "wrangler": "^4.135.0"
+  }
+}

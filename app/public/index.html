@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<!--
+  Replaces Expo's vendored web template (@expo/cli/static/template/index.html).
+  `web.output` is "single", so `app/+html.tsx` is never rendered — this file is the only
+  hook for the HTML shell.
+
+  The CLI injects the bundle script, stylesheets and meta tags by replacing the FIRST
+  occurrence of the lang placeholder, the title placeholder and the closing head tag. Keep
+  all three, and never repeat them earlier in the file (a comment counts) or the injection
+  lands in the wrong place and the app ships without its script tag.
+
+  theme-color and description come from expo.web in app.json, not from here.
+-->
+<html lang="%LANG_ISO_CODE%">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <!-- viewport-fit=cover is required for useSafeAreaInsets() to report real insets in standalone. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no, viewport-fit=cover" />
+    <title>%WEB_TITLE%</title>
+
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <!-- iOS ignores the manifest's display field; this tag is what launches standalone. -->
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Quoteworthy" />
+    <!-- "default" keeps content below the status bar. black-translucent would draw under it. -->
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <link rel="apple-touch-icon" href="/icon.png" />
+
+    <!-- The `react-native-web` recommended style reset: https://necolas.github.io/react-native-web/docs/setup/#root-element -->
+    <style id="expo-reset">
+      /* These styles make the body full-height */
+      html,
+      body {
+        height: 100%;
+      }
+      /* These styles disable body scrolling if you are using <ScrollView> */
+      body {
+        overflow: hidden;
+      }
+      /* These styles make the root element full-height */
+      #root {
+        display: flex;
+        height: 100%;
+        flex: 1;
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- Use static rendering with Expo Router to support running without JavaScript. -->
+    <noscript>
+      You need to enable JavaScript to run this app.
+    </noscript>
+    <!-- The root element for your Expo app. -->
+    <div id="root"></div>
+    <script>
+      // serviceWorker is absent on insecure origins, so plain-HTTP LAN testing skips this.
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', function () {
+          navigator.serviceWorker.register('/sw.js').catch(function (err) {
+            console.warn('service worker registration failed', err);
+          });
+        });
+      }
+    </script>
+  </body>
+</html>

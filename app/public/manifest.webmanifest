@@ -1,0 +1,14 @@
+{
+  "name": "Quoteworthy",
+  "short_name": "Quoteworthy",
+  "description": "Describe a job out loud and get a priced estimate you can send as a quote.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F7F5F0",
+  "theme_color": "#F7F5F0",
+  "icons": [
+    { "src": "/icon.png", "sizes": "1024x1024", "type": "image/png", "purpose": "any" }
+  ]
+}

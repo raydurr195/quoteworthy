@@ -1,0 +1,21 @@
+node_modules/
+.expo/
+dist/
+web-build/
+.env
+.env.*
+!.env.example
+*.log
+e2e/test-results/
+e2e/playwright-report/
+ios/
+android/
+.DS_Store
+test-results/
+playwright-report/
+bench-results/
+
+# Local dev TLS certificates (mkcert); never commit these
+certs/
+*.pem
+*.key

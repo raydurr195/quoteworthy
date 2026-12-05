@@ -1,0 +1,30 @@
+{
+  "name": "@estimate/server",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "dev:mock": "LLM_MODE=mock tsx src/index.ts",
+    "start": "tsx src/index.ts",
+    "bench:ollama": "tsx scripts/benchOllama.ts",
+    "bench:price": "tsx scripts/benchPrice.ts",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "jest"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.124.0",
+    "@estimate/shared": "*",
+    "@hono/node-server": "^2.1.1",
+    "hono": "^4.13.7",
+    "zod": "^4.5.4"
+  },
+  "devDependencies": {
+    "@types/jest": "^30.0.0",
+    "@types/node": "^26.0.0",
+    "jest": "^30.0.0",
+    "ts-jest": "^29.4.0",
+    "tsx": "^4.20.0",
+    "typescript": "~5.9.3"
+  }
+}

@@ -1,0 +1,28 @@
+# Deploys the API and the exported web app together on one origin.
+#
+#   npm -w app run export:web          # must run first; [assets] serves app/dist
+#   npx wrangler secret put ANTHROPIC_API_KEY
+#   npx wrangler deploy
+#
+# Then put Cloudflare Access in front of the Worker (Zero Trust > Access > Applications) and
+# allow only the addresses that should reach it. Access covers the workers.dev hostname, any
+# custom domain and preview URLs, so no client-side secret is needed.
+name = "quoteworthy"
+main = "server/src/worker.ts"
+compatibility_date = "2026-09-01"
+compatibility_flags = ["nodejs_compat"]
+
+[assets]
+directory = "./app/dist"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+
+[vars]
+# LLM_MODE defaults to live once ANTHROPIC_API_KEY is set as a secret. Set it to "mock" to deploy
+# a no-network demo that costs nothing.
+LLM_MODE = "live"
+# Sonnet 5 ($2/$10 per MTok, against Opus 5's $5/$25) is the cheapest model that still takes
+# `output_config.effort` and the dynamic-filtering web search and fetch tools. The 4.5 family
+# does not, and a price lookup that cannot fetch reads prices off search snippets instead of
+# the product page, so do not drop below this line. Swap to "claude-opus-5" for best quality.
+ANTHROPIC_MODEL = "claude-sonnet-5"
